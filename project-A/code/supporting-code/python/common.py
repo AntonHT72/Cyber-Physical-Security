@@ -99,11 +99,13 @@ def state_vector(net):
     return np.r_[net["Va"][keep], net["Vm"]]
 
 
-def bus_injections(net, voltage=None):
+def bus_injections(net, voltage=None, admittance=None):
     """Return complex net injections S=V*conj(YV), in per unit."""
     if voltage is None:
         voltage = net["V"]
-    return voltage * np.conj(ybus(net) @ voltage)
+    if admittance is None:
+        admittance = ybus(net)
+    return voltage * np.conj(admittance @ voltage)
 
 
 def branch_flows(net, voltage=None):

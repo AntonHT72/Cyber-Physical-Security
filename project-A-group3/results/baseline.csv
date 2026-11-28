@@ -1,0 +1,3 @@
+seed,sigma_pu,ac_measurement_count,dc_measurement_count,ac_degrees_freedom,dc_degrees_freedom,estimator,test_statistic,threshold_95,largest_normalized_residual,iterations,residual_norm,status
+42,0.01,518,259,435,218,AC,416.480847565,484.626356878,3.04134726251,6,0.204078623958,converged
+42,0.01,518,259,435,218,DC,346.275333474,253.444451215,3.82684700199,1,0.186084747756,converged

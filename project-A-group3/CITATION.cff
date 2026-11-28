@@ -1,0 +1,7 @@
+cff-version: 1.2.0
+message: "If you use this project, please cite it as below."
+title: "AC and DC State Estimation Attack Simulations on the IEEE 57-Bus System"
+version: 1.0.0
+date-released: 2026-11-27
+license: MIT
+type: software

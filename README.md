@@ -3,6 +3,25 @@
 Start with `project-A-acse.pdf`. `code-guidelines.pdf` describes the repository
 the brief requires.
 
+## Implementations in this repository
+
+The repository includes two versions of the AC state estimation on the IEEE 57-bus system 
+    - the original combined implementation based on the Lecture 7 exercise code
+    - the refactored implementation to match the project guidelines - refactored with the help of copilot and ChatGPT
+
+both implementations are in Python, and they share the same underlying logic and functionality, and gives the same results. the original version is kept in the repository as it is the code used during the project, and best reflect the work done by the group. The refactored implementation is organized into a package and separate experiment scripts, making it easier to maintain and extend. but can be harder to read and understand,
+
+
+
+
+
+| Version | Location | Purpose |
+|---|---|---|
+| Original, combined implementation | `project-A/code/supporting-code/python/` | The single-file simulation (`ac_dc_simulation.py`) and its shared helper module (`common.py`), with outputs from earlier runs. |
+| Refactored implementation | `project-A-group3/` | The project-guideline structure, reusable `src/gridstate/` package, numbered experiment scripts, documentation, tests, and reproducible outputs. |
+
+For running instructions, start with the [original-code README](project-A/code/supporting-code/python/README.md) or the [refactored-project README](project-A-group3/README.md), depending on which version you want. Use the refactored version as the primary, organized project; keep the original version as a separately identified reference. Do not mix their generated outputs: the original writes into timestamped folders under its own `results/`, while the refactored version writes to its own `results/` and `figures/`.
+
 ## Contents
 
 | Path | What it is |
@@ -22,23 +41,26 @@ the brief requires.
 | A2 | Mohanadhas, Sarma and Mortensen (2016), state estimation at ERCOT | Q1 |
 | A3 | Cooper, Bretas and Meyn (2023), anomaly detection in state estimation | Q3, Q6 |
 
-## What the code gives you
+## Course starter code and group implementation
 
-`code/supporting-code/` is the Lecture 7 material: DC state estimation on the
-IEEE 14-bus system, in Julia with JuliaGrid (Julia 1.10) and in a Python mirror.
-Read its README for the environment and the order of the blocks.
+`code/supporting-code/` contains the supplied Lecture 7 material: DC state
+estimation on the IEEE 14-bus system, in Julia with JuliaGrid (Julia 1.10) and
+in a Python mirror. The group's completed IEEE 57-bus AC/DC study is in the two
+implementation folders listed above. The original implementation is the
+combined script; the refactored implementation reorganizes that study into a
+package and separate experiment scripts.
 
-It is a starting point, not a template for this project. The AC estimator, the
-57-bus measurement set and the three attack constructions are yours to build.
-`data/case57.m` is the network only; MATPOWER's `caseformat` documents the fields
-if you parse the file yourself.
+`data/case57.m` is the supplied network case. MATPOWER's `caseformat` documents
+its fields if you need to parse the file yourself.
 
 ## Requirements
 
-Julia 1.10 with `code/supporting-code/Project.toml`, or Python 3 with
-`code/supporting-code/python/requirements.txt`. The brief also allows Python with
-pandapower. The course Python mirror is numpy and scipy based, so that route means
-building the estimator against pandapower's own interface.
+The original combined Python implementation uses Python 3 with NumPy and SciPy.
+The refactored implementation uses Python 3.11.11 with pinned dependencies;
+its README and `project-A-group3/environment/` contain setup instructions. The
+brief also allows Python with pandapower. The course Python mirror is NumPy and
+SciPy based, so that route means building the estimator against pandapower's
+own interface.
 
 ## Hand-in and dates
 

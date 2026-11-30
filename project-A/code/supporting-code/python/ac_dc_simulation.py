@@ -272,7 +272,7 @@ def estimate_dc(matrix, measurements, constraints, sigma):
 
 def residual_statistics(measurements, predicted, jacobian, sigma,
                         constraint_jacobian=None):
-    """Return the BDD statistic and largest normalized residual."""
+    """Return the test statistic and largest normalized residual."""
     residual = measurements - predicted
 
     if constraint_jacobian is not None and constraint_jacobian.size:
@@ -318,7 +318,7 @@ def make_dc_attack(ac_size, dc_attack, injection_count, branch_count,
 
 
 def constrained_direction(direction, constraints):
-    """Project a state direction into the zero-constraint null space."""
+    """Project a state direction into the zero-constraint space."""
     if constraints.size:
         correction = constraints.T @ np.linalg.lstsq(
             constraints @ constraints.T,
@@ -432,6 +432,10 @@ def main(draws):
     dc_constraint_rank = np.linalg.matrix_rank(dc_zero_constraints)
     ac_df = ac_true.size - (state_true.size - ac_constraint_rank)
     dc_df = dc_true.size - (theta_true.size - dc_constraint_rank)
+    print(f"AC constraint rank: {ac_constraint_rank}; "
+          f"DC constraint rank: {dc_constraint_rank}")
+    print(f"AC degrees of freedom: {ac_df}; "
+          f"DC degrees of freedom: {dc_df}")
 
     print(f"AC solution: {n} buses, {net['nb']} branches")
     print(f"AC measurements: {ac_true.size}; "
@@ -849,6 +853,10 @@ def main(draws):
         probplot(dc_statistics, dist=chi2(df=dc_df), plot=axes[1])
         axes[0].set_title(f"AC test statistic Q-Q (df={ac_df})")
         axes[1].set_title(f"DC test statistic Q-Q (df={dc_df})")
+        axes[0].set_xlabel(r"Theoretical $\chi^2$ quantiles")
+        axes[1].set_xlabel(r"Theoretical $\chi^2$ quantiles")
+        axes[0].set_ylabel(r"Observed $J_{\mathrm{AC}}$ quantiles")
+        axes[1].set_ylabel(r"Observed $J_{\mathrm{DC}}$ quantiles")
         figure.tight_layout()
         figure.savefig(
             os.path.join(output_dir, "qq-test-statistics.png"), dpi=150)

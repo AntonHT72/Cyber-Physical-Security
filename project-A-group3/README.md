@@ -2,6 +2,12 @@
 
 This project studies bad-data detection in AC and DC state estimation on the IEEE 57-bus system. It compares a DC-designed attack, an AC-Jacobian attack and a nonlinear AC attack, and measures their detection statistics as attack size changes.
 
+This is the **refactored implementation** of the group's simulation. The
+original combined Python version is preserved separately at
+[`project-A/code/supporting-code/python`](../project-A/code/supporting-code/python/README.md).
+The repository-level README explains why both versions are included and links
+to the relevant instructions.
+
 ## Reproducible results
 
 | Claim in the report | Script | Output |
